@@ -1,0 +1,17 @@
+# ── Segredos — nunca versionar ────────────────────────────────
+farmaiot-esp32/secrets.h
+farmaiot-web/js/config.js
+
+# ── Arduino / PlatformIO ───────────────────────────────────────
+.pio/
+.pioenvs/
+.clangd/
+build/
+*.bin
+*.elf
+
+# ── Sistema / IDEs ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp

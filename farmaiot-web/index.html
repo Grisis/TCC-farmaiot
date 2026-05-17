@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmaIoT - Monitor de Temperatura</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Tela de Login -->
+  <div id="login-screen">
+    <div class="login-box">
+      <h2>FarmaIoT</h2>
+      <p>Monitor de Temperatura</p>
+      <input type="email" id="email" placeholder="E-mail"
+        onkeydown="if(event.key==='Enter') document.getElementById('password').focus()"/>
+      <input type="password" id="password" placeholder="Senha"
+        onkeydown="if(event.key==='Enter') login()"/>
+      <button onclick="login()">Entrar</button>
+      <div class="error-msg" id="login-error"></div>
+    </div>
+  </div>
+
+  <!-- Tela de Nova Senha -->
+  <div id="new-password-screen">
+    <div class="new-password-box">
+      <h2>Redefinir Senha</h2>
+      <p>Por segurança, defina uma nova senha para continuar.</p>
+      <input type="password" id="new-password" placeholder="Nova senha"
+        onkeydown="if(event.key==='Enter') document.getElementById('new-name').focus()"/>
+      <input type="text" id="new-name" placeholder="Seu nome completo"
+        onkeydown="if(event.key==='Enter') setNewPassword()"/>
+      <button onclick="setNewPassword()">Confirmar</button>
+      <div class="error-msg" id="new-password-error"></div>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard">
+    <div class="header">
+      <h1>FarmaIoT - Monitor de Temperatura</h1>
+      <div class="header-right">
+        <span id="ultima-atualizacao" class="ultima-atualizacao"></span>
+        <button onclick="logout()">Sair</button>
+      </div>
+    </div>
+    <div class="content">
+
+      <!-- Cards de temperatura + setpoint -->
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="value" id="temp-atual">--</div>
+          <div class="label">Temperatura Atual (°C)</div>
+        </div>
+        <div class="info-card">
+          <div class="value" id="temp-min">--</div>
+          <div class="label">Temperatura Mínima (°C)</div>
+        </div>
+        <div class="info-card">
+          <div class="value" id="temp-max">--</div>
+          <div class="label">Temperatura Máxima (°C)</div>
+        </div>
+        <!-- Card Setpoint — clicável, abre pop-up -->
+        <div class="info-card info-card-setpoint" onclick="abrirModalSetpoint()" title="Clique para alterar o setpoint">
+          <div class="value" id="setpoint-atual">--</div>
+          <div class="label">Setpoint (°C)</div>
+          <div class="setpoint-edit-hint">✎ clique para editar</div>
+        </div>
+      </div>
+
+      <!-- Gráfico -->
+      <div class="card">
+        <h3>Histórico de Temperatura</h3>
+        <canvas id="grafico"></canvas>
+
+        <!-- Exportação com período personalizado -->
+        <div class="export-section">
+          <h4>Exportar Relatório PDF</h4>
+          <div class="export-bar">
+            <div class="periodo-grupo">
+              <label>Início</label>
+              <div class="periodo-inputs">
+                <input type="date" id="data-inicio" />
+                <input type="time" id="hora-inicio" />
+              </div>
+            </div>
+            <div class="periodo-separador">até</div>
+            <div class="periodo-grupo">
+              <label>Fim</label>
+              <div class="periodo-inputs">
+                <input type="date" id="data-fim" />
+                <input type="time" id="hora-fim" />
+              </div>
+            </div>
+            <button class="btn-pdf" onclick="exportarPDF()">Exportar PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up Setpoint -->
+  <div id="modal-setpoint" class="modal-overlay" onclick="fecharModalSetpoint(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Alterar Setpoint</h3>
+        <button class="modal-close" onclick="fecharModalSetpoint()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-atual">
+          Setpoint atual: <strong id="modal-sp-atual">--</strong> °C
+        </div>
+        <label class="modal-label">Novo valor (15 – 60°C)</label>
+        <input type="number" id="setpoint-novo" min="15" max="60" step="0.5"
+          placeholder="Ex: 37.0"
+          onkeydown="if(event.key==='Enter') enviarSetpoint()"/>
+        <div class="setpoint-feedback" id="setpoint-feedback"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancelar" onclick="fecharModalSetpoint()">Cancelar</button>
+        <button class="btn-confirmar" onclick="enviarSetpoint()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bibliotecas -->
+  <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js/dist/amazon-cognito-identity.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Scripts do projeto -->
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      preencherDatasPadrao();
+      verificarSessaoAtiva();
+    });
+  </script>
+
+</body>
+</html>
